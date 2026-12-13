@@ -16,30 +16,45 @@ function ContactStep({summary,location}:{summary:string,location:string}){
     let active=true
     let started=false
     const timer=setTimeout(()=>{if(active)setStatus("fallback")},12000)
-    function onFormReady(value:unknown){
-      if(!active)return
+    // The legacy embed mounts an about:blank iframe. Its ready event may
+    // precede field mounting and may supply a selector instead of a form.
+    let attempts=0
+    let pending:ReturnType<typeof setTimeout>
+    function fill(){
+      if(!active||!node)return
+      const scope=node.querySelector("iframe")?.contentDocument || node
+      const info=scope.querySelector<HTMLInputElement|HTMLTextAreaElement>('[name="additional_info"]')
+      const type=scope.querySelector<HTMLSelectElement>('[name="type_of_location"]')
+      if(!info || !type){
+        if(++attempts<50)pending=setTimeout(fill,180)
+        else setStatus("manual")
+        return
+      }
       clearTimeout(timer)
-      const raw=value as {0?:HTMLFormElement}
-      const form=raw?.[0]?.querySelector?raw[0]:value as HTMLFormElement
-      if(!form?.querySelector){setStatus("manual");return}
-      const info=form.querySelector<HTMLInputElement|HTMLTextAreaElement>('[name="additional_info"]')
-      const type=form.querySelector<HTMLSelectElement>('[name="type_of_location"]')
-      if(type){
-        type.value=location
-        type.dispatchEvent(new Event("change",{bubbles:true}))
+      function update(field:HTMLSelectElement|HTMLInputElement|HTMLTextAreaElement, text:string){
+        // Use the field's own native setter so controlled inputs observe the edit.
+        const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field),"value")?.set
+        if(!setter)return
+        setter.call(field,text)
+        const EventClass=field.ownerDocument.defaultView?.Event || Event
+        for(const kind of ["input","change"])field.dispatchEvent(new EventClass(kind,{bubbles:true}))
       }
-      if(info){
-        info.value=summary
-        info.dispatchEvent(new Event("input",{bubbles:true}))
-        info.dispatchEvent(new Event("change",{bubbles:true}))
-      }
-      setStatus(info?.value===summary && type?.value===location?"ready":"manual")
+      if(!type.value)update(type,location)
+      if(!info.value.includes(summary))update(info,[summary,info.value].filter(Boolean).join("\n"))
+      pending=setTimeout(()=>{
+        if(active)setStatus(info.isConnected && info.value.includes(summary) && type.value===location?"ready":"manual")
+      },350)
+    }
+    function onFormReady(){
+      clearTimeout(pending)
+      pending=setTimeout(fill,200)
     }
     function show(){
       if(!active||started||!window.hbspt||!node)return
       started=true
       const settings={portalId:"43556651",formId:"04e37b45-1b68-49cf-97e3-1ffaca55c8ce",region:"na1",target:"#ls-commercial-contact",onFormReady}
       window.hbspt.forms.create(settings)
+      onFormReady()
     }
     let script=document.querySelector<HTMLScriptElement>('script[data-hubspot-forms="true"]')
     if(window.hbspt)show()
@@ -54,7 +69,7 @@ function ContactStep({summary,location}:{summary:string,location:string}){
       script.addEventListener("load",show)
       if(fresh)document.body.appendChild(script)
     }
-    return ()=>{active=false; clearTimeout(timer);script?.removeEventListener("load",show);node.replaceChildren()}
+    return ()=>{active=false; clearTimeout(timer);clearTimeout(pending);script?.removeEventListener("load",show);node.replaceChildren()}
   },[summary,location])
   return <>
     <p>Use the primary site address below. For multiple sites, list any additional addresses in Additional Info.</p>
