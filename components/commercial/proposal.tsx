@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect,useState,useRef} from "react"
+import {useEffect,useState,useRef,type FormEvent} from "react"
 import { ArrowRight } from "lucide-react"
 import { SiteImage } from "@/components/site-image"
 
@@ -86,6 +86,15 @@ export function Proposal({initial}:{initial?:string}){
   const [site,setSite]=useState({company:"",type:initial&&types.includes(initial)?initial:"HOA",count:"1",city:"",date:""})
   const [next,step]=useState(false)
   const heading=useRef<HTMLHeadingElement>(null)
+  // Users and autofill can populate these fields before React attaches.
+  // Read the submitted controls directly, including any early edits.
+  function continueWithSites(event:FormEvent<HTMLFormElement>){
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    const field=(key:string)=>String(fields.get(key)??"").trim()
+    setSite({company:field("company"),type:field("type"),count:field("count"),city:field("city"),date:field("date")})
+    change(true)
+  }
   function change(forward:boolean){
     step(forward)
     requestAnimationFrame(()=>{heading.current?.focus({preventScroll:true});document.getElementById("proposal")?.scrollIntoView()})
@@ -102,12 +111,12 @@ export function Proposal({initial}:{initial?:string}){
       <p className="ls-tag">Step {next?2:1} of 2</p>
       <div className="ls-track"><div style={{width:next?"100%":"50%"}}/></div>
       <h2 tabIndex={-1} ref={heading}>{next?"Contact details":"Tell us about your sites"}</h2>
-      {!next?<form onSubmit={e=>{e.preventDefault();change(true)}}>
-        <label>Management company or property name<input required maxLength={100} autoComplete="organization" pattern=".*\S.*" value={site.company} onChange={e=>setSite({...site,company:e.target.value})}/></label>
-        <label>Property type<select value={site.type} onChange={e=>setSite({...site,type:e.target.value})}>{types.map(type=><option value={type} key={type}>{type==="HOA"?"HOA / Community":type}</option>)}</select></label>
-        <label>Number of properties<select value={site.count} onChange={e=>setSite({...site,count:e.target.value})}>{["1","2–5","6–10","11–25","26+"].map(c=><option key={c}>{c}</option>)}</select></label>
-        <label>Cities or ZIP codes<input required maxLength={220} pattern=".*\S.*" placeholder="Kyle, Buda, Austin" value={site.city} onChange={e=>setSite({...site,city:e.target.value})}/></label>
-        <label>Next board meeting (optional)<input type="date" value={site.date} onChange={e=>setSite({...site,date:e.target.value})}/></label>
+      {!next?<form method="post" onSubmit={continueWithSites}>
+        <label>Management company or property name<input required maxLength={100} autoComplete="organization" pattern=".*\S.*" name="company" defaultValue={site.company}/></label>
+        <label>Property type<select name="type" defaultValue={site.type}>{types.map(type=><option value={type} key={type}>{type==="HOA"?"HOA / Community":type}</option>)}</select></label>
+        <label>Number of properties<select name="count" defaultValue={site.count}>{["1","2–5","6–10","11–25","26+"].map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>Cities or ZIP codes<input required maxLength={220} pattern=".*\S.*" placeholder="Kyle, Buda, Austin" name="city" defaultValue={site.city}/></label>
+        <label>Next board meeting (optional)<input type="date" name="date" defaultValue={site.date}/></label>
         <button className="ls-action" type="submit">Continue to contact details <ArrowRight size={18}/></button>
       </form>:<>
         <button className="ls-link" type="button" onClick={()=>change(false)}>Back to property details</button>
