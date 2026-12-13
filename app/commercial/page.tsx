@@ -1,13 +1,10 @@
 import Link from "next/link"
-import { SiteImage } from "@/components/site-image"
 import type { Metadata } from "next"
-import { ArrowRight, Building2, Check, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { ArrowUpRight } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/structured-data"
-import { BUSINESS_INFO } from "@/lib/business-info"
-import { COMMERCIAL_PAGES } from "@/lib/commercial"
+import { SiteImage } from "@/components/site-image"
+import { Hero } from "@/components/commercial/visuals"
 
 export const metadata: Metadata = {
   title: "Commercial Holiday Lighting Austin TX | HOA, Retail, Restaurant & Property Lighting",
@@ -25,158 +22,35 @@ export const metadata: Metadata = {
   },
 }
 
-const WHY = [
-  "Fully insured",
-  "Certificates of insurance provided",
-  "Commercial-grade products",
-  "Multi-year contract options",
-  "After-hours installation",
-  "In-season maintenance included",
-  "Takedown & storage included",
-  "Single point of contact",
+const properties = [
+  ["hoa","HOAs & communities","premium-hoa-entrance.png"],
+  ["hotels","Hotels & resorts","holiday-resort.webp"],
+  ["shopping-centers","Shopping centers","premium-commercial-storefront.png"],
+  ["apartments","Apartments","premium-apartment-clubhouse.png"],
+  ["municipalities","Municipalities","premium-tower-tree.png"],
+  ["corporate","Corporate campuses","premium-office-building.png"],
 ]
 
-export default function CommercialPage() {
-  return (
-    <main className="flex flex-col">
-      <JsonLd
-        id="json-ld-commercial"
-        data={breadcrumbSchema([
-          { name: "Home", url: "/" },
-          { name: "Commercial", url: "/commercial" },
-        ])}
-      />
-
-      {/* Hero */}
-      <section className="relative">
-        <div className="absolute inset-0">
-          <SiteImage slot="commercial-hero"
-            src="/images/premium-office-building.png"
-            alt="Commercial holiday lighting in Austin, Texas"
-            fill
-            priority
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/80" />
-        </div>
-        <div className="container relative mx-auto px-4 py-20 md:py-28">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
-              <Building2 className="h-4 w-4" />
-              Commercial & Property Lighting
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-              Commercial Holiday Lighting in Central Texas
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground text-pretty leading-relaxed">
-              Turnkey, fully insured holiday lighting for HOAs, shopping centers, restaurants, apartment
-              communities, and places of worship — designed, installed, maintained, and removed by one trusted local team.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/booking">
-                  Request a Proposal
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="bg-transparent">
-                <Link href={`tel:${BUSINESS_INFO.telephone}`}>
-                  <Phone className="mr-2 h-4 w-4" />
-                  {BUSINESS_INFO.telephoneDisplay}
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Verticals */}
-      <section className="py-12 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-balance">Properties We Light</h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              Specialized holiday lighting programs for every type of commercial property.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {COMMERCIAL_PAGES.map((page) => (
-              <Card key={page.slug} className="overflow-hidden">
-                <div className="relative aspect-[16/10]">
-                  <SiteImage slot={`commercial-${page.slug}-hero`}
-                    src={page.heroImage || "/placeholder.svg"}
-                    alt={page.name}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <CardContent className="p-6">
-                  <h3 className="font-semibold">{page.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {page.heroSubtitle}
-                  </p>
-                  <Button asChild variant="link" className="mt-3 h-auto p-0">
-                    <Link href={`/commercial/${page.slug}`}>
-                      Learn more
-                      <ArrowRight className="ml-1 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="bg-muted/40 py-12 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-balance">
-              Why Property Managers Choose Lone Star
-            </h2>
-          </div>
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
-            {WHY.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
-                <span className="text-sm">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-primary py-14 text-primary-foreground md:py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-balance">
-            Request a Commercial Lighting Proposal
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-pretty leading-relaxed opacity-90">
-            Get a detailed, contract-ready proposal for your property. Fully insured and built around your budget.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" variant="secondary">
-              <Link href="/booking">
-                Get Started
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
-            >
-              <Link href={`tel:${BUSINESS_INFO.telephone}`}>
-                <Phone className="mr-2 h-4 w-4" />
-                {BUSINESS_INFO.telephoneDisplay}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-    </main>
-  )
+export default function CommercialPage(){
+  return <>
+    <JsonLd id="json-ld-commercial" data={breadcrumbSchema([{name:"Home",url:"/"},{name:"Commercial",url:"/commercial"}])}/>
+    <Hero/>
+    <section className="ls-inner ls-section">
+      <p className="ls-tag">Our specialties</p>
+      <h2>Find your property type</h2>
+      <div className="ls-grid">
+        {properties.map(([slug,name,src])=><Link href={"/commercial/"+slug} key={slug}>
+          <SiteImage slot={"commercial-"+slug+"-hero"} src={"/images/"+src} alt="" fill className="object-cover"/>
+          <span>{name}<ArrowUpRight aria-hidden="true"/></span>
+        </Link>)}
+      </div>
+      <div className="ls-buttons"><Link className="ls-link" href="/commercial/restaurants">Restaurants & patios</Link><Link className="ls-link" href="/commercial/churches">Churches & places of worship</Link></div>
+      <p className="ls-fine">Design concepts shown for inspiration. <Link href="/gallery">See our project gallery</Link></p>
+    </section>
+    <section className="ls-night"><div className="ls-inner">
+      <p className="ls-tag">For property managers</p><h2>One schedule for every property</h2>
+      <p className="ls-copy">Get a separate scope and price for each location. We coordinate installation around access hours and events, handle in-season maintenance, then remove and store the displays. Insurance certificates and multi-year options are available.</p>
+      <div className="ls-buttons"><Link className="ls-action" href="/partners">Plan a portfolio <ArrowUpRight size={18}/></Link><a className="ls-link" href="/portal">Open client portal</a></div>
+    </div></section>
+  </>
 }

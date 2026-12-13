@@ -6,6 +6,6 @@ import { MobileActionBar } from "@/components/mobile-action-bar"
 export function MobileActionBarGate() {
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith("/admin")
-  if (isAdmin) return null
+  if (isAdmin || pathname === "/partners" || pathname?.startsWith("/commercial")) return null
   return <MobileActionBar />
 }
