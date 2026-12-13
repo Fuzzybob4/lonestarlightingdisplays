@@ -7,7 +7,7 @@ import { useState } from "react"
 
 export function CommercialNav({path}: {path:string}) {
   const [open,setOpen] = useState(false)
-  const items = [["Residential","/services"],["Commercial","/commercial"],["Portfolio","/gallery"],["Partners","/partners"],["Client portal","/portal"]]
+  const items = [["Residential","/services"],["Commercial","/commercial"],["Portfolio","/gallery"],["Partners","/partners"],["Client login","/portal"]]
   return <header className="sticky top-0 z-50 bg-[#0c192b] text-white shadow-sm" onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
     <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-2 sm:px-10 lg:px-14">
       <Link href="/" aria-label="Lone Star Lighting Displays home" onClick={()=>setOpen(false)}>
