@@ -21,18 +21,18 @@ export const viewport = { width: "device-width", initialScale: 1, maximumScale: 
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_INFO.url),
-  title: "Christmas Light Installation Kyle & Buda TX | Lone Star",
+  title: "Outdoor Lighting Kyle, Buda & Austin TX | Lone Star Lighting Displays",
   description:
-    "Professional Christmas light installation in Kyle, Buda, San Marcos and South Austin. Design, installation, maintenance, takedown and storage included.",
+    "Permanent roofline, landscape, commercial and Christmas lighting installation in Kyle, Buda, San Marcos and Austin. Request a free estimate.",
   keywords:
-    "holiday lighting Austin TX, Christmas lights Austin Texas, Christmas light installation Austin, Buda Christmas lights, Buda holiday lighting, Kyle Christmas lights, San Marcos holiday lighting, Dripping Springs Christmas lights, Central Texas holiday lights, professional Christmas light installer near me",
+    "permanent lighting Kyle TX, outdoor lighting Buda TX, landscape lighting Austin, permanent roofline lighting Central Texas, commercial exterior lighting, Christmas light installation Austin, Kyle Christmas lights, Buda Christmas lights, San Marcos landscape lighting, Dripping Springs lighting",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Lone Star Lighting Displays | Holiday Lighting Austin TX",
+    title: "Lone Star Lighting Displays | Year-Round Outdoor Lighting",
     description:
-      "Professional Christmas light installation serving Austin, Buda, Kyle, San Marcos & Dripping Springs. Texas-owned, locally operated.",
+      "Permanent, landscape, commercial and Christmas lighting serving Austin, Buda, Kyle, San Marcos and Dripping Springs. Texas-owned, locally operated.",
     type: "website",
     locale: "en_US",
     url: BUSINESS_INFO.url,
