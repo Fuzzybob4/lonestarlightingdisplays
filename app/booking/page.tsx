@@ -1,5 +1,4 @@
 import BookingForm from "@/components/booking-form"
-import { getCurrentSeason } from "@/lib/get-season"
 
 export const metadata = {
   title: "Book Your Lighting Service | Lone Star Lighting Displays",
@@ -7,22 +6,20 @@ export const metadata = {
 }
 
 export default function BookingPage() {
-  const season = getCurrentSeason()
 
   return (
     <div className="container py-12 md:py-24">
       <div className="flex flex-col items-center text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl">
-          {season === "holiday" ? "Book Your Holiday Lighting" : "Book Your Outdoor Lighting"}
+          Request Your Free Lighting Estimate
         </h1>
         <p className="mt-4 max-w-[700px] text-muted-foreground text-lg">
-          {season === "holiday"
-            ? "Fill out the form below to request a free estimate for your holiday lighting display."
-            : "Fill out the form below to request a free estimate for your outdoor lighting project."}
+          Tell us about your permanent, landscape, commercial or Christmas lighting project. Our team will follow up to discuss the design, site and quote.
         </p>
       </div>
       <div className="mx-auto max-w-2xl">
         <BookingForm />
+        <p className="mt-5 text-center text-sm text-muted-foreground">Prefer to talk? Call <a className="font-semibold text-primary underline" href="tel:+15127713091">(512) 771-3091</a>. A request is not an installation reservation.</p>
       </div>
     </div>
   )
