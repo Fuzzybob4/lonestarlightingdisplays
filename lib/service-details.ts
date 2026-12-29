@@ -29,22 +29,22 @@ export type ServiceDetail = {
 export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "permanent-lighting",
-    name: "Permanent Holiday Lighting",
-    metaTitle: "Permanent Christmas Lights Austin TX | Year-Round Permanent Holiday Lighting | Lone Star",
+    name: "Permanent Architectural Lighting",
+    metaTitle: "Permanent Lighting Austin TX | Architectural & Holiday LEDs | Lone Star",
     metaDescription:
-      "Professional permanent holiday lighting installation in Austin & Central Texas. Discreet daytime, brilliant at night, app-controlled for every holiday. Free estimates.",
+      "Professional permanent architectural lighting in Austin & Central Texas. App-controlled roofline lighting for everyday curb appeal and celebrations. Free estimates.",
     keywords:
       "permanent Christmas lights Austin, permanent holiday lighting, year-round Christmas lights, permanent roofline lighting Austin TX, app-controlled permanent lights, Jellyfish lighting alternative Austin, permanent LED lighting Central Texas",
-    heroTitle: "Permanent Holiday Lighting",
-    heroSubtitle: "Install once, light up every holiday — app-controlled lights that disappear into your roofline by day.",
+    heroTitle: "Permanent Architectural Lighting",
+    heroSubtitle: "Discreet, app-controlled roofline lighting for everyday curb appeal, celebrations and game days.",
     heroImage: "/images/christmas-elegant.png",
     secondaryImage: "/images/advanced-package.png",
     intro:
-      "Permanent holiday lighting is the install-once solution that's transforming Central Texas homes. We mount discreet, low-profile LED channels along your roofline that vanish during the day and deliver brilliant color at night. Control everything from your phone — warm white for everyday elegance, red and green for Christmas, orange for Halloween, red-white-and-blue for the Fourth of July, and millions of colors in between.",
+      "Permanent architectural lighting adds a customizable accent to Central Texas homes. We mount discreet, low-profile LED channels along your roofline that vanish during the day and deliver brilliant color at night. Control everything from your phone — warm white for everyday elegance, red and green for Christmas, orange for Halloween, red-white-and-blue for the Fourth of July, and millions of colors in between.",
     benefits: [
       {
-        title: "No Annual Install Costs",
-        description: "Pay once for installation instead of every single holiday season. The system pays for itself over a few years.",
+        title: "Designed for Year-Round Use",
+        description: "A professionally installed system gives you customizable exterior lighting throughout the year.",
       },
       {
         title: "Every Holiday, One System",
@@ -79,7 +79,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       {
         question: "How much do permanent Christmas lights cost in Austin?",
         answer:
-          "Permanent lighting is priced by linear footage of roofline. Most Central Texas homes range from $3,500 to $8,000+ for a complete system. While the upfront cost is higher than seasonal installs, it eliminates annual installation fees and lasts for many years.",
+          "For preliminary budgeting, use our current target rate of $35 per linear foot. Actual pricing varies with measured footage, access, design and installation requirements. Request a site-specific quote.",
       },
       {
         question: "Can I really use them for holidays other than Christmas?",
@@ -97,8 +97,8 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
           "Absolutely. The LEDs and tracks are commercial-grade and weatherproof, built to handle Central Texas heat, storms, and the occasional ice event.",
       },
     ],
-    ctaTitle: "Light Up Every Holiday — Permanently",
-    ctaText: "Get a free design consultation and quote for permanent holiday lighting at your home.",
+    ctaTitle: "Bring Your Home to Life Year-Round",
+    ctaText: "Get a free design consultation and quote for permanent architectural lighting at your home.",
   },
   {
     slug: "roofline-lighting",
