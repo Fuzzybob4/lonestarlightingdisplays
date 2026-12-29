@@ -14,6 +14,7 @@ import { CityTestimonials } from "@/components/city-testimonials"
 import { faqSchema, serviceSchema, breadcrumbSchema } from "@/lib/structured-data"
 import { BUSINESS_INFO } from "@/lib/business-info"
 import type { ServiceDetail } from "@/lib/service-details"
+import { PermanentEstimatePlanner } from "@/components/permanent-estimate-planner"
 
 export function ServiceDetailTemplate({
   data,
@@ -87,6 +88,8 @@ export function ServiceDetailTemplate({
           </div>
         </div>
       </section>
+
+      {basePath === "/services" && data.slug === "permanent-lighting" && <PermanentEstimatePlanner />}
 
       {/* Intro */}
       <section className="py-12 md:py-20">
